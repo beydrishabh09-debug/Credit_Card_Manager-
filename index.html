@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Credit Manager — Luxury Edition v19.1</title>
+  <title>Credit Manager — Luxury Edition v19.2</title>
   <meta name="theme-color" content="#080b12">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
   <!-- html2pdf.js for 1-Tap Direct PDF Download on Mobile -->
@@ -932,9 +932,8 @@
         <button type="button" class="pin-btn text-base" onclick="backspacePin()">⌫</button>
       </div>
 
-      <div class="pt-4 flex items-center justify-between text-xs text-slate-500">
-        <span id="default-pin-hint">Default PIN: <b>1234</b></span>
-        <button type="button" onclick="forgotPinReset()" class="text-blue-400 hover:underline font-semibold">Reset PIN</button>
+      <div class="pt-4 text-center text-xs text-slate-500">
+        <span id="default-pin-hint">PIN Protected</span>
       </div>
     </div>
   </div>
@@ -3241,7 +3240,7 @@ Total Due: *₹${total.toLocaleString('en-IN')}*`;
       if (/^\d{4}$/.test(input)) {
         appPin = input;
         localStorage.setItem('cc_tracker_pin_v1', appPin);
-        document.getElementById('default-pin-hint').innerHTML = `Current PIN: <b>${appPin}</b>`;
+        document.getElementById('default-pin-hint').innerHTML = `PIN Updated`;
         document.getElementById('new-pin-input').value = "";
         alert(`✓ Naya PIN ${appPin} save ho gaya!`);
       } else {
@@ -3250,13 +3249,7 @@ Total Due: *₹${total.toLocaleString('en-IN')}*`;
     }
 
     function forgotPinReset() {
-      if (confirm("PIN default '1234' par reset karein?")) {
-        appPin = "1234";
-        localStorage.setItem('cc_tracker_pin_v1', "1234");
-        document.getElementById('default-pin-hint').innerHTML = `Default PIN: <b>1234</b>`;
-        clearPin();
-        alert("PIN reset: 1234");
-      }
+      alert("Security ke liye direct PIN reset band hai. Agar aap PIN bhool gaye hain toh browser site data/storage clear karke ya backup restore karke naya PIN set karein.");
     }
 
     function loadPaymentHistory() {

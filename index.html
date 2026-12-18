@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Credit Manager — Luxury Edition v19.2</title>
+  <title>Credit Manager — Luxury Edition v19.5</title>
   <meta name="theme-color" content="#080b12">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
   <!-- html2pdf.js for 1-Tap Direct PDF Download on Mobile -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     * { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     body { background-color: #020617; color: #f8fafc; margin: 0; padding: 0; min-height: 100vh; }
     main { padding-bottom: 120px !important; }
     input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    
     button, [role="button"], select, input { touch-action: manipulation; cursor: pointer; }
     .hidden { display: none !important; pointer-events: none !important; visibility: hidden !important; }
-    
     .app-header { background-color: #0f172a !important; border-bottom: 1px solid #1e293b !important; }
     .bottom-nav { 
       background-color: #0f172a !important; 
@@ -31,8 +29,6 @@
     .input-box { background-color: #020617 !important; border: 1px solid #334155 !important; }
     .modal-box { background-color: #0f172a !important; border: 1px solid #1e293b !important; }
     .text-dim { color: #94a3b8 !important; }
-
-    /* SOLID OPAQUE PIN OVERLAY */
     #pin-overlay {
       background-color: #020617 !important;
       position: fixed !important;
@@ -44,7 +40,6 @@
       height: 100vh !important;
       z-index: 9999 !important;
     }
-
     .pin-btn { 
       background: #0f172a; 
       color: #f8fafc; 
@@ -70,10 +65,6 @@
       transition: all 0.2s ease;
     }
     .pin-dot.filled { background-color: #3b82f6; box-shadow: 0 0 12px #3b82f6; }
-
-    /* =========================================================
-       CRITICAL FIX FOR PDF: 100% VISIBLE CRISP BLACK TEXT ON WHITE
-       ========================================================= */
     #print-report-container { 
       display: none; 
       background-color: #ffffff !important; 
@@ -108,14 +99,11 @@
       font-weight: 800 !important;
       color: #0f172a !important;
     }
-
     @media print {
       body { background-color: #ffffff !important; color: #0f172a !important; font-size: 11px !important; }
       header, .bottom-nav, button, #pin-overlay, main, #report-modal, #tools-modal, #card-modal, #rec-modal, #settle-modal, #expense-modal, .no-print { display: none !important; }
       #print-report-container { display: block !important; width: 100% !important; padding: 10px !important; color: #0f172a !important; background: #ffffff !important; }
     }
-  
-    /* ================= PREMIUM UI v15 (VISUAL LAYER ONLY) ================= */
     :root {
       --ui-bg: #070b16;
       --ui-panel: #101827;
@@ -240,10 +228,6 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
-    /* ================= END PREMIUM UI v15 ================= */
-
-  
-    /* ================= LUXURY EDITION v16 ================= */
     :root {
       --lux-gold: #d8b56d;
       --lux-gold-bright: #f0d99b;
@@ -264,7 +248,6 @@
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-thumb { background: rgba(216,181,109,.30); border-radius: 99px; }
     ::-webkit-scrollbar-track { background: rgba(255,255,255,.025); }
-
     .app-header {
       background: linear-gradient(110deg, rgba(8,12,19,.97), rgba(18,24,34,.96) 58%, rgba(24,25,27,.96)) !important;
       border-bottom: 1px solid rgba(216,181,109,.24) !important;
@@ -285,7 +268,6 @@
       border-radius: 999px !important;
       padding: 3px 8px !important;
     }
-
     .app-header .grid.grid-cols-3 > div {
       background: linear-gradient(145deg, rgba(29,34,43,.98), rgba(13,19,29,.98)) !important;
       border: 1px solid rgba(216,181,109,.19) !important;
@@ -296,7 +278,6 @@
       letter-spacing: .12em !important;
     }
     .app-header .grid.grid-cols-3 p { color: #f7e7c0 !important; font-weight: 800 !important; }
-
     .card-box, .modal-box {
       background: linear-gradient(148deg, rgba(23,30,42,.99), rgba(12,18,27,.99)) !important;
       border: 1px solid rgba(216,181,109,.17) !important;
@@ -311,7 +292,6 @@
       border-color: rgba(240,217,155,.42) !important;
       box-shadow: 0 17px 34px rgba(0,0,0,.34), 0 0 0 1px rgba(216,181,109,.06) !important;
     }
-
     main h2, main h3 { letter-spacing: -.035em; }
     main h2 { color: #fff7e5; }
     main .text-blue-400, main .text-blue-300 { color: #e3c27f !important; }
@@ -324,7 +304,6 @@
     main .bg-blue-900\/30, main .bg-blue-900\/20 { background: rgba(216,181,109,.10) !important; }
     main .text-slate-400 { color: #a5afbd !important; }
     main .text-slate-500 { color: #8793a3 !important; }
-
     button {
       border-radius: 12px;
     }
@@ -339,7 +318,6 @@
     }
     input::placeholder, textarea::placeholder { color: #778292 !important; }
     .modal-box { border-color: rgba(216,181,109,.25) !important; }
-
     .bottom-nav {
       background: linear-gradient(110deg, rgba(10,15,23,.98), rgba(22,25,31,.98)) !important;
       border: 1px solid rgba(216,181,109,.28) !important;
@@ -354,7 +332,6 @@
     }
     .bottom-nav button.text-slate-400 { color: #a3adba !important; }
     .bottom-nav button span:first-child { filter: saturate(.78); }
-
     #tab-cards > .flex:first-child, #tab-receivables > .flex:first-child {
       background: linear-gradient(110deg, rgba(216,181,109,.075), rgba(15,23,42,.55)) !important;
       border-color: rgba(216,181,109,.17) !important;
@@ -367,7 +344,6 @@
     .pin-btn:active { background: linear-gradient(145deg, #e8cd8d, #b88d49) !important; color: #17130b !important; }
     .pin-dot { border-color: #d8b56d !important; }
     .pin-dot.filled { background: #d8b56d !important; box-shadow: 0 0 12px rgba(216,181,109,.65) !important; }
-
     @media (max-width: 420px) {
       .app-header .grid.grid-cols-3 > div { border-radius: 13px !important; }
       #cards-list > div { border-radius: 16px !important; }
@@ -375,10 +351,6 @@
     @media (prefers-reduced-motion: no-preference) {
       .card-box, #cards-list > div, .modal-box { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
     }
-    /* ================= END LUXURY EDITION v16 ================= */
-
-  
-    /* SCREENSHOT-MATCHED NORMAL READABLE SIZE */
     main { max-width: 1040px !important; padding: 12px 14px 112px !important; }
     .app-header { padding: 11px 14px !important; }
     .app-header .grid.grid-cols-3 > div { padding: 9px 8px !important; border-radius: 14px !important; }
@@ -391,9 +363,6 @@
       main { padding: 10px 11px 108px !important; }
       .app-header .grid.grid-cols-3 p { font-size: 14px !important; }
     }
-
-
-    /* ================= HEADER MOCKUP REFINEMENT ================= */
     .app-header {
       padding: 12px 14px !important;
       background: linear-gradient(120deg, #070b13 0%, #0d1421 55%, #121a28 100%) !important;
@@ -557,10 +526,6 @@
       .hdr-pill-util { padding: 3px 6px !important; font-size: 9px !important; }
       .hdr-icon-btn { width: 26px; height: 26px; font-size: 12px !important; }
     }
-    /* ================= END HEADER MOCKUP REFINEMENT ================= */
-
-
-    /* ================= COMPACT KHATABOOK & SCREEN FIT v18.3 ================= */
     #tab-expenses {
       gap: 6px !important;
     }
@@ -678,11 +643,6 @@
       border-radius: 9px !important;
       font-size: 10.5px !important;
     }
-    /* ================= END COMPACT KHATABOOK & SCREEN FIT ================= */
-
-
-    /* ================= UNIFIED TYPOGRAPHY HIERARCHY v18.4 ================= */
-    /* 1. TOP HEADER: PROMINENT & CRISP (ONE STEP LARGER THAN BODY) */
     .app-header {
       padding: 12px 14px 10px !important;
     }
@@ -726,8 +686,6 @@
       height: 32px !important;
       font-size: 14px !important;
     }
-
-    /* 2. HEADER METRICS TRIO & QUICK BUTTONS: ONE STEP SMALLER THAN TOP HEADER */
     .app-header .grid.grid-cols-3 {
       margin-top: 10px !important;
       padding-top: 10px !important;
@@ -761,8 +719,6 @@
       font-size: 11px !important;
       border-radius: 10px !important;
     }
-
-    /* 3. MAIN BODY CONTENT (CARDS, CASH FLOW, KHATABOOK, ADVISOR): PROPORTIONAL & COMPACT */
     main {
       padding: 10px 12px 96px !important;
     }
@@ -782,8 +738,6 @@
       min-height: 26px !important;
       border-radius: 8px !important;
     }
-
-    /* Card items */
     #cards-list {
       gap: 7px !important;
     }
@@ -819,8 +773,6 @@
       padding-top: 6px !important;
       font-size: 10.5px !important;
     }
-
-    /* Cash Flow items */
     #rec-list {
       gap: 7px !important;
     }
@@ -847,8 +799,6 @@
       padding: 2px 8px !important;
       font-size: 10.5px !important;
     }
-
-    /* Advisor items */
     #tab-advisor .card-box {
       padding: 10px 12px !important;
       border-radius: 13px !important;
@@ -863,8 +813,6 @@
     #tab-advisor .text-xs {
       font-size: 10.5px !important;
     }
-
-    /* Bottom Nav */
     .bottom-nav {
       padding: 6px 8px max(6px, env(safe-area-inset-bottom)) !important;
       border-radius: 16px !important;
@@ -878,7 +826,6 @@
     .bottom-nav button span:last-child {
       font-size: 9.5px !important;
     }
-
     @media (max-width: 400px) {
       .app-header { padding: 10px 10px 9px !important; }
       .hdr-coin-icon { width: 34px !important; height: 34px !important; font-size: 16px !important; }
@@ -892,8 +839,6 @@
       .hdr-icon-btn { width: 29px !important; height: 29px !important; font-size: 13px !important; }
       .app-header .grid.grid-cols-3 p { font-size: 12.5px !important; }
     }
-    /* ================= END UNIFIED TYPOGRAPHY HIERARCHY ================= */
-
   </style>
 </head>
 <body class="min-h-screen">
@@ -950,8 +895,8 @@
       </div>
       <div class="hdr-pills-row">
         <span id="save-badge" class="hdr-pill-saved"><span>●</span><span>Saved</span></span>
-        <span id="tpl-badge" class="hdr-pill-tpl"><span class="lbl">TPL:</span><span id="tpl-val-text" class="val">₹3,37,000</span></span>
-        <span id="util-badge" class="hdr-pill-util">0.8%<br>Util</span>
+        <span id="tpl-badge" class="hdr-pill-tpl"><span class="lbl">TPL:</span><span id="tpl-val-text" class="val">₹0</span></span>
+        <span id="util-badge" class="hdr-pill-util">0%<br>Util</span>
         <button onclick="lockAppNow()" title="Lock App with PIN" class="hdr-icon-btn">🔒</button>
         <button onclick="openToolsModal()" title="Calculators & Backup" class="hdr-icon-btn">🧮</button>
       </div>
@@ -961,16 +906,16 @@
     <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-800">
       <div class="bg-slate-800 border border-slate-700 rounded-xl p-2 text-center">
         <span class="text-xs uppercase text-slate-400 font-semibold block">Total Due</span>
-        <p id="total-due-text" class="text-sm font-extrabold text-red-400 mt-0.5">₹2,863</p>
+        <p id="total-due-text" class="text-sm font-extrabold text-red-400 mt-0.5">₹0</p>
       </div>
       <div class="bg-slate-800 border border-slate-700 rounded-xl p-2 text-center">
         <span class="text-xs uppercase text-slate-400 font-semibold block">Liquidity</span>
-        <p id="total-liquidity-text" class="text-sm font-extrabold text-green-400 mt-0.5">₹2,729</p>
-        <span id="bank-sub-text" class="text-xs text-slate-400 block">Bank: ₹92</span>
+        <p id="total-liquidity-text" class="text-sm font-extrabold text-green-400 mt-0.5">₹0</p>
+        <span id="bank-sub-text" class="text-xs text-slate-400 block">Bank: ₹0</span>
       </div>
       <div id="shortfall-card" class="bg-yellow-950 border border-yellow-700 rounded-xl p-2 text-center">
         <span class="text-xs uppercase text-slate-300 font-semibold block">Shortfall</span>
-        <p id="shortfall-text" class="text-sm font-extrabold text-yellow-400 mt-0.5">₹134</p>
+        <p id="shortfall-text" class="text-sm font-extrabold text-yellow-400 mt-0.5">₹0</p>
         <span id="shortfall-sub-text" class="text-xs text-slate-400 block">Pending Gap</span>
       </div>
     </div>
@@ -992,7 +937,7 @@
     <section id="tab-cards" class="space-y-3">
       <div class="flex items-center justify-between gap-1.5 px-1 flex-wrap no-print">
         <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="font-bold text-[10.5px] uppercase text-slate-300" id="card-count-text">Cards (10) • Limit: ₹3,37,000</span>
+          <span class="font-bold text-[10.5px] uppercase text-slate-300" id="card-count-text">Cards (0) • Limit: ₹0</span>
           <button id="btn-sort-urgency" onclick="toggleSortUrgency()" class="text-[10px] px-2 py-0.5 rounded-lg border font-bold transition" style="min-height:24px;">
             ⏳ Due Sort
           </button>
@@ -1132,7 +1077,7 @@
             <span style="background: rgba(4, 47, 46, 0.85); border: 1px solid #059669;" class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-lg text-emerald-200 flex items-center gap-1.5 shadow-sm">
               <span>📱</span> <span>AAJ UPI / QR SCAN KISSE KAREIN?</span>
             </span>
-            <span style="background: #064e3b; border: 1px solid #10b981;" class="text-[10px] text-emerald-200 px-2 py-0.5 rounded-md font-black tracking-wider uppercase">RuPay (Top 2)</span>
+            <span style="background: #064e3b; border: 1px solid #10b981;" class="text-[10px] text-emerald-200 px-2 py-0.5 rounded-md font-black tracking-wider uppercase">All RuPay (Ranked)</span>
           </div>
           <div id="best-upi-list" class="mt-3 space-y-2.5">
             <p class="text-xs text-emerald-100">Loading...</p>
@@ -1144,7 +1089,7 @@
             <span style="background: rgba(30, 27, 75, 0.85); border: 1px solid #2563eb;" class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-lg text-blue-200 flex items-center gap-1.5 shadow-sm">
               <span>💳</span> <span>AAJ CARD SWIPE / ONLINE KISSE KAREIN?</span>
             </span>
-            <span style="background: #1e3a8a; border: 1px solid #3b82f6;" class="text-[10px] text-blue-200 px-2 py-0.5 rounded-md font-black tracking-wider uppercase">Non-UPI (Top 2)</span>
+            <span style="background: #1e3a8a; border: 1px solid #3b82f6;" class="text-[10px] text-blue-200 px-2 py-0.5 rounded-md font-black tracking-wider uppercase">All Non-UPI (Ranked)</span>
           </div>
           <div id="best-swipe-list" class="mt-3 space-y-2.5">
             <p class="text-xs text-blue-100">Loading...</p>
@@ -2226,52 +2171,48 @@
         return { card: c, stats, util };
       });
 
-      const pickTopTwo = (pool) => {
+      const rankAll = (pool) => {
         const safe = pool
           .filter(c => c.util < 30 && c.stats.daysLeftToBill > 3)
           .sort((a, b) => (b.stats.daysLeftToBill - a.stats.daysLeftToBill) || (b.stats.daysLeftToDue - a.stats.daysLeftToDue) || (a.util - b.util));
-        const picked = [...safe.slice(0, 2)];
-        if (picked.length < 2) {
-          const pickedIds = new Set(picked.map(x => x.card.id));
-          const fallback = pool
-            .filter(c => !pickedIds.has(c.card.id))
-            .sort((a, b) => (a.util - b.util) || (b.stats.daysLeftToDue - a.stats.daysLeftToDue));
-          picked.push(...fallback.slice(0, 2 - picked.length));
-        }
-        return picked;
+        const safeIds = new Set(safe.map(x => x.card.id));
+        const caution = pool
+          .filter(c => !safeIds.has(c.card.id))
+          .sort((a, b) => (b.stats.daysLeftToBill - a.stats.daysLeftToBill) || (a.util - b.util));
+        return [...safe.map(x => Object.assign({}, x, { isSafe: true })), ...caution.map(x => Object.assign({}, x, { isSafe: false }))];
       };
 
-      const topUpiList = pickTopTwo(cardAnalysis.filter(c => c.card.isRupay));
+      const rankedUpiList = rankAll(cardAnalysis.filter(c => c.card.isRupay));
       const upiContainer = document.getElementById('best-upi-list');
       if (upiContainer) {
-        if (topUpiList.length === 0) {
+        if (rankedUpiList.length === 0) {
           upiContainer.innerHTML = '<p class="text-xs text-emerald-100">Koi RuPay card nahi hai.</p>';
         } else {
-          upiContainer.innerHTML = topUpiList.map((item, idx) => `
-            <div style="background: rgba(4, 47, 46, 0.55); border: 1px solid rgba(16, 185, 129, 0.45);" class="p-3 rounded-xl">
+          upiContainer.innerHTML = rankedUpiList.map((item, idx) => `
+            <div style="background: ${item.isSafe ? 'rgba(4, 47, 46, 0.55)' : 'rgba(69, 26, 3, 0.50)'}; border: 1px solid ${item.isSafe ? 'rgba(16, 185, 129, 0.45)' : 'rgba(245, 158, 11, 0.45)'};" class="p-2.5 rounded-xl">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="text-sm font-extrabold text-white">${item.card.name} ${idx === 0 ? '⭐' : '✨'}</h3>
-                <span style="background: rgba(6, 78, 59, 0.95); border: 1px solid #10b981;" class="text-[10px] font-black px-2 py-0.5 rounded-md text-emerald-200 whitespace-nowrap">${idx === 0 ? '#1 BEST' : '#2 OPTION'}</span>
+                <h3 class="text-xs font-extrabold text-white">${item.card.name} ${idx === 0 ? '⭐' : idx === 1 ? '✨' : ''}</h3>
+                <span style="background: ${item.isSafe ? 'rgba(6, 78, 59, 0.95)' : 'rgba(120, 53, 15, 0.95)'}; border: 1px solid ${item.isSafe ? '#10b981' : '#f59e0b'};" class="text-[9.5px] font-black px-2 py-0.5 rounded-md ${item.isSafe ? 'text-emerald-200' : 'text-amber-200'} whitespace-nowrap">${idx === 0 ? '#1 BEST' : '#' + (idx + 1) + (item.isSafe ? ' SAFE' : ' WAIT')}</span>
               </div>
-              <p class="text-xs text-emerald-100 mt-1 leading-relaxed">Bill <b>${item.stats.billDateStr}</b> ko banega (<b>${item.stats.daysLeftToBill} din baaki</b>). Due: <b>${item.stats.dueDateStr}</b> (${item.stats.daysLeftToDue} din ka credit period). QR scan ke liye safe!</p>
+              <p class="text-[11px] ${item.isSafe ? 'text-emerald-100' : 'text-amber-100'} mt-1 leading-relaxed">Bill <b>${item.stats.billDateStr}</b> (<b>${item.stats.daysLeftToBill}d</b>) • Due: <b>${item.stats.dueDateStr}</b> (${item.stats.daysLeftToDue}d grace) • Util: <b>${item.util.toFixed(1)}%</b></p>
             </div>
           `).join('');
         }
       }
 
-      const topNonUpiList = pickTopTwo(cardAnalysis.filter(c => !c.card.isRupay));
+      const rankedNonUpiList = rankAll(cardAnalysis.filter(c => !c.card.isRupay));
       const swipeContainer = document.getElementById('best-swipe-list');
       if (swipeContainer) {
-        if (topNonUpiList.length === 0) {
+        if (rankedNonUpiList.length === 0) {
           swipeContainer.innerHTML = '<p class="text-xs text-blue-100">Koi Non-UPI card nahi hai.</p>';
         } else {
-          swipeContainer.innerHTML = topNonUpiList.map((item, idx) => `
-            <div style="background: rgba(23, 37, 84, 0.55); border: 1px solid rgba(59, 130, 246, 0.45);" class="p-3 rounded-xl">
+          swipeContainer.innerHTML = rankedNonUpiList.map((item, idx) => `
+            <div style="background: ${item.isSafe ? 'rgba(23, 37, 84, 0.55)' : 'rgba(69, 26, 3, 0.50)'}; border: 1px solid ${item.isSafe ? 'rgba(59, 130, 246, 0.45)' : 'rgba(245, 158, 11, 0.45)'};" class="p-2.5 rounded-xl">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="text-sm font-extrabold text-white">${item.card.name} ${idx === 0 ? '⭐' : '✨'}</h3>
-                <span style="background: rgba(30, 58, 138, 0.95); border: 1px solid #3b82f6;" class="text-[10px] font-black px-2 py-0.5 rounded-md text-blue-200 whitespace-nowrap">${idx === 0 ? '#1 BEST' : '#2 OPTION'}</span>
+                <h3 class="text-xs font-extrabold text-white">${item.card.name} ${idx === 0 ? '⭐' : idx === 1 ? '✨' : ''}</h3>
+                <span style="background: ${item.isSafe ? 'rgba(30, 58, 138, 0.95)' : 'rgba(120, 53, 15, 0.95)'}; border: 1px solid ${item.isSafe ? '#3b82f6' : '#f59e0b'};" class="text-[9.5px] font-black px-2 py-0.5 rounded-md ${item.isSafe ? 'text-blue-200' : 'text-amber-200'} whitespace-nowrap">${idx === 0 ? '#1 BEST' : '#' + (idx + 1) + (item.isSafe ? ' SAFE' : ' WAIT')}</span>
               </div>
-              <p class="text-xs text-blue-100 mt-1 leading-relaxed">Bill <b>${item.stats.billDateStr}</b> ko banega (<b>${item.stats.daysLeftToBill} din baaki</b>). Due: <b>${item.stats.dueDateStr}</b> (Grace period poore <b>${item.stats.daysLeftToDue} din</b> ka milega!)</p>
+              <p class="text-[11px] ${item.isSafe ? 'text-blue-100' : 'text-amber-100'} mt-1 leading-relaxed">Bill <b>${item.stats.billDateStr}</b> (<b>${item.stats.daysLeftToBill}d</b>) • Due: <b>${item.stats.dueDateStr}</b> (${item.stats.daysLeftToDue}d grace) • Util: <b>${item.util.toFixed(1)}%</b></p>
             </div>
           `).join('');
         }
@@ -2472,25 +2413,24 @@
         const util = stats.limit > 0 ? ((parseFloat(c.outstanding) || 0) / stats.limit) * 100 : 0;
         return { card: c, stats, util };
       });
-      const pickTopTwoPrint = (pool) => {
+      const rankAllPrint = (pool) => {
         const safe = pool
           .filter(c => c.util < 30 && c.stats.daysLeftToBill > 3)
           .sort((a, b) => (b.stats.daysLeftToBill - a.stats.daysLeftToBill) || (b.stats.daysLeftToDue - a.stats.daysLeftToDue) || (a.util - b.util));
-        const picked = [...safe.slice(0, 2)];
-        if (picked.length < 2) {
-          const ids = new Set(picked.map(x => x.card.id));
-          picked.push(...pool.filter(c => !ids.has(c.card.id)).sort((a, b) => (a.util - b.util) || (b.stats.daysLeftToDue - a.stats.daysLeftToDue)).slice(0, 2 - picked.length));
-        }
-        return picked;
+        const safeIds = new Set(safe.map(x => x.card.id));
+        const caution = pool
+          .filter(c => !safeIds.has(c.card.id))
+          .sort((a, b) => (b.stats.daysLeftToBill - a.stats.daysLeftToBill) || (a.util - b.util));
+        return [...safe.map(x => Object.assign({}, x, { isSafe: true })), ...caution.map(x => Object.assign({}, x, { isSafe: false }))];
       };
-      const topUpiPrint = pickTopTwoPrint(cardAnalysis.filter(c => c.card.isRupay));
-      const topSwipePrint = pickTopTwoPrint(cardAnalysis.filter(c => !c.card.isRupay));
+      const rankedUpiPrint = rankAllPrint(cardAnalysis.filter(c => c.card.isRupay));
+      const rankedSwipePrint = rankAllPrint(cardAnalysis.filter(c => !c.card.isRupay));
 
-      document.getElementById('print-best-upi').innerHTML = topUpiPrint.length > 0
-        ? topUpiPrint.map((item, i) => `#${i+1} <b>${item.card.name}</b> ${i===0?'⭐':'✨'} (Bill: ${item.stats.billDateStr}, ${item.stats.daysLeftToBill}d • Due: ${item.stats.dueDateStr}, ${item.stats.daysLeftToDue}d)`).join('<br>')
+      document.getElementById('print-best-upi').innerHTML = rankedUpiPrint.length > 0
+        ? rankedUpiPrint.map((item, i) => `#${i+1} <b>${item.card.name}</b> ${i===0?'⭐':i===1?'✨':''} [${item.isSafe?'SAFE':'WAIT'}] (Bill: ${item.stats.billDateStr}, ${item.stats.daysLeftToBill}d • Due: ${item.stats.dueDateStr}, ${item.stats.daysLeftToDue}d • Util: ${item.util.toFixed(1)}%)`).join('<br>')
         : 'Koi RuPay card nahi hai.';
-      document.getElementById('print-best-swipe').innerHTML = topSwipePrint.length > 0
-        ? topSwipePrint.map((item, i) => `#${i+1} <b>${item.card.name}</b> ${i===0?'⭐':'✨'} (Bill: ${item.stats.billDateStr}, ${item.stats.daysLeftToBill}d • Due: ${item.stats.dueDateStr}, ${item.stats.daysLeftToDue}d)`).join('<br>')
+      document.getElementById('print-best-swipe').innerHTML = rankedSwipePrint.length > 0
+        ? rankedSwipePrint.map((item, i) => `#${i+1} <b>${item.card.name}</b> ${i===0?'⭐':i===1?'✨':''} [${item.isSafe?'SAFE':'WAIT'}] (Bill: ${item.stats.billDateStr}, ${item.stats.daysLeftToBill}d • Due: ${item.stats.dueDateStr}, ${item.stats.daysLeftToDue}d • Util: ${item.util.toFixed(1)}%)`).join('<br>')
         : 'Koi Non-UPI card nahi hai.';
 
       // Advisor repayment plan
